@@ -1,6 +1,6 @@
 # Drone
 
-This is my second project, and it is more MCU-dependent. I need to learn C++, ESP32, RTOS, and the Bluetooth (BLE) protocol.  
+This is my second project, and it is more MCU-dependent. I need to learn C++, ESP32 S3, RTOS, and the Bluetooth (BLE) protocol.  
 I'm using the Bitcraze frame shape to design the PCB, along with two official components: the motors and propellers.
 
 ## Objective
