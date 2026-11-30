@@ -15,7 +15,7 @@ static void FlyTask(void *param)
 
 extern "C" void app_main(void)
 {
-    Dron dron;
+    static Dron dron;
     dron.Init();
 
     xTaskCreatePinnedToCore(FlyTask, "FlyTask", 4096, &dron, 5, nullptr, 1);

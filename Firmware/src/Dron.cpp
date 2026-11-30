@@ -14,7 +14,7 @@ void Dron::Init()
 }
 
 std::array<uint8_t, Dron::NUMBER_OF_MOTORS> Dron::CalculatePower(Control::ControlDirection direction)
-{    
+{
     float throttle = static_cast<float>(direction.ThrottleRT);
     float pitch = static_cast<float>(direction.Pitch) * MAX_TILT_DEG;
     float roll = static_cast<float>(direction.Roll) * MAX_TILT_DEG;
@@ -99,14 +99,15 @@ void Dron::Fly()
 {
 
     Control::ControlDirection direcction = _control.GetDirecction();
+    std::array<uint8_t, NUMBER_OF_MOTORS> powerToEngines = {};
     if (ArmDrone(direcction))
     {
         _gy87.UpdateAcceleration();
-        std::array<uint8_t, NUMBER_OF_MOTORS> powerToEngines = CalculatePower(direcction);
+        powerToEngines = CalculatePower(direcction);
+    }
 
-        for (size_t i = 0; i < powerToEngines.size(); i++)
-        {
-            _motors[i].Power(powerToEngines[i]);
-        }
+    for (size_t i = 0; i < powerToEngines.size(); i++)
+    {
+        _motors[i].Power(powerToEngines[i]);
     }
 }
