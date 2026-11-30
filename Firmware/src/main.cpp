@@ -1,20 +1,22 @@
 #include "Dron.h"
 
-void loop(Dron &dron);
-
-extern "C" void app_main(void)
+static void FlyTask(void *param)
 {
-
-    Dron dron;
-    dron.Init();
+    Dron *dronParam = static_cast<Dron *>(param);
+    TickType_t tick = xTaskGetTickCount();
+    constexpr TickType_t PERIOD = pdMS_TO_TICKS(4);
 
     while (true)
     {
-        loop(dron);
-    };
+        dronParam->Fly();
+        vTaskDelayUntil(&tick, PERIOD);
+    }
 }
 
-void loop(Dron &dron)
+extern "C" void app_main(void)
 {
-    dron.Fly();
+    Dron dron;
+    dron.Init();
+
+    xTaskCreatePinnedToCore(FlyTask, "FlyTask", 4096, &dron, 5, nullptr, 1);
 }

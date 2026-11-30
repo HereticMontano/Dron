@@ -1,5 +1,7 @@
 #pragma once
 #include "host/ble_hs.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/portmacro.h"
 class Control
 {
 private:
@@ -13,7 +15,6 @@ private:
         0x14, 0x12, 0x8A, 0x76, 0x04, 0xD1, 0x6C, 0x4F,
         0x7E, 0x53, 0xF2, 0xE8, 0x01, 0x00, 0xB1, 0x19);
 
-   
     static int OnControlAccess(uint16_t connHandle, uint16_t attrHandle, struct ble_gatt_access_ctxt *ctxt, void *arg);
     static void BleHostTask(void *param);
     static void OnBleSync();
@@ -46,12 +47,11 @@ private:
 
     static inline Control *_instance = nullptr;
     uint8_t _ownAddrType;
-    
 
 public:
     struct ControlDirection
     {
-        // Left stick        
+        // Left stick
         int8_t Yaw = 0;
 
         // Right Stick:
@@ -67,4 +67,7 @@ public:
 
 private:
     ControlDirection _direction;
+    portMUX_TYPE _mux = portMUX_INITIALIZER_UNLOCKED;
+
+    void SetDirecction(ControlDirection direcction);
 };

@@ -35,7 +35,17 @@ void Control::Init()
 
 Control::ControlDirection Control::GetDirecction()
 {
-    return _instance->_direction;
+    portENTER_CRITICAL(&_mux);
+    Control::ControlDirection copy = _direction;
+    portEXIT_CRITICAL(&_mux);
+    return copy;
+}
+
+void Control::SetDirecction(Control::ControlDirection direcction)
+{
+    portENTER_CRITICAL(&_mux);
+    _direction = direcction;
+    portEXIT_CRITICAL(&_mux);
 }
 
 int Control::OnControlAccess(uint16_t connHandle, uint16_t attrHandle, struct ble_gatt_access_ctxt *ctxt, void *arg)
@@ -53,8 +63,7 @@ int Control::OnControlAccess(uint16_t connHandle, uint16_t attrHandle, struct bl
         {
             return BLE_ATT_ERR_UNLIKELY;
         }
-
-        _instance->_direction = received;
+        _instance->SetDirecction(received);
     }
     return 0;
 }
@@ -110,7 +119,7 @@ int Control::OnGapEvent(struct ble_gap_event *event, void *arg)
         }
         break;
     case BLE_GAP_EVENT_DISCONNECT:
-        _instance->_direction = {};
+        _instance->SetDirecction({});
         StartAdvertising();
         break;
     case BLE_GAP_EVENT_ADV_COMPLETE:
