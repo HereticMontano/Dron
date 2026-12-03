@@ -28,7 +28,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "DronFootprints:ESP32-S3_SuperMini"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -428,7 +428,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "DronFootprints:GY-87"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
