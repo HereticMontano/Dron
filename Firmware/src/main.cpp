@@ -1,22 +1,14 @@
 #include "Dron.h"
 
-static void FlyTask(void *param)
+//This task is us just to link all the events created on cascade to the core 1 
+static void Init(void* arg)
 {
-    Dron *dronParam = static_cast<Dron *>(param);
-    TickType_t tick = xTaskGetTickCount();
-    constexpr TickType_t PERIOD = pdMS_TO_TICKS(4);
-
-    while (true)
-    {
-        dronParam->Fly();
-        vTaskDelayUntil(&tick, PERIOD);
-    }
+    static_cast<Dron*>(arg)->Init();
+    vTaskDelete(nullptr);
 }
 
 extern "C" void app_main(void)
 {
-    static Dron dron;
-    dron.Init();
-
-    xTaskCreatePinnedToCore(FlyTask, "FlyTask", 4096, &dron, 5, nullptr, 1);
+    static Dron dron;    
+    xTaskCreatePinnedToCore(Init, "Init", 4096, &dron, 1, nullptr, 1);
 }

@@ -20,7 +20,8 @@ private:
         float MaxIntegral = 15.0f;
     };
 
-    Gy87 _gy87;
+    Gy87 _gy87 = Gy87(GPIO_NUM_7, GPIO_NUM_6, GPIO_NUM_5);
+    
     Control _control;
     PID _pidRoll = {.Proportonial = 1.0f, .Derivation = 0.0f, .Integral = 0.0f};
     PID _pidPitch = {.Proportonial = 1.0f, .Derivation = 0.0f, .Integral = 0.0f};
@@ -34,12 +35,12 @@ private:
     };
     bool _started = false;
     bool _lastStart = false;
-    
+
+    static void FlyTask(void *param);
     std::array<uint8_t, NUMBER_OF_MOTORS> CalculatePower(Control::ControlDirection direction);
     std::array<uint8_t, NUMBER_OF_MOTORS> Clamp(const std::array<float, NUMBER_OF_MOTORS> &raw);
     float ComputePid(PID &pid, float error, float gyroRate);
     bool ArmDrone(Control::ControlDirection direction);
-
 
 public:
     void Init();

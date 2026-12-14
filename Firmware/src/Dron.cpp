@@ -4,13 +4,26 @@
 
 void Dron::Init()
 {
-    _gy87.Initialice();
-    _control.Init();
-
     for (Motor &i : _motors)
     {
         i.Init();
     };
+    _control.Init();
+    
+    TaskHandle_t taskHandleFly;
+    xTaskCreatePinnedToCore(FlyTask, "FlyTask", 4096, this, 5, &taskHandleFly, 1);
+    _gy87.Initialice(taskHandleFly);
+}
+
+void Dron::FlyTask(void *param)
+{
+    Dron *dronParam = static_cast<Dron *>(param);
+
+    while (true)
+    {
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        dronParam->Fly();
+    }
 }
 
 std::array<uint8_t, Dron::NUMBER_OF_MOTORS> Dron::CalculatePower(Control::ControlDirection direction)
