@@ -1,0 +1,317 @@
+(footprint "ESC_4in1_HAKRC_15A"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "HAKRC BLS 15A 4-in-1 ESC full 20-pin model: 20x20mm M2 holes + 6-pin 2.54mm THT FC interface + BATT+/- and 4x3 motor phase pads on B.Cu + 32x30mm outline")
+	(tags "ESC 4in1 HAKRC 15A 20x20 M2 THT 2.54mm")
+	(property "Reference" "REF**"
+		(at 0 -16.5 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ESC_4in1_HAKRC_15A"
+		(at 0 16.5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -7.62 -14.27)
+		(end 7.62 -11.73)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -6.35 -14.9)
+		(end -6.05 -14.9)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+	)
+	(fp_text user "M1"
+		(at -6.35 -10.8 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "M2"
+		(at -3.81 -10.8 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "M3"
+		(at -1.27 -10.8 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "M4"
+		(at 1.27 -10.8 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "G"
+		(at 3.81 -10.8 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "B+"
+		(at 6.35 -10.8 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_rect
+		(start -16 -15)
+		(end 16 15)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(fill no)
+		(layer "B.Fab")
+	)
+	(fp_circle
+		(center -10 -10)
+		(end -7.9 -10)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center 10 -10)
+		(end 12.1 -10)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center -10 10)
+		(end -7.9 10)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center 10 10)
+		(end 12.1 10)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -7.9 -14.55)
+		(end 7.9 -11.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "B.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -6.35 -13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "2" thru_hole circle
+		(at -3.81 -13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "3" thru_hole circle
+		(at -1.27 -13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "4" thru_hole circle
+		(at 1.27 -13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "5" thru_hole circle
+		(at 3.81 -13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "6" thru_hole circle
+		(at 6.35 -13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "7" smd rect
+		(at 3.5 13.2)
+		(size 4 3)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "8" smd rect
+		(at -3.5 13.2)
+		(size 4 3)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "9" smd rect
+		(at -14.5 7.54)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "10" smd rect
+		(at -14.5 5)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "11" smd rect
+		(at -14.5 2.46)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "12" smd rect
+		(at -14.5 -2.46)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "13" smd rect
+		(at -14.5 -5)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "14" smd rect
+		(at -14.5 -7.54)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "15" smd rect
+		(at 14.5 7.54)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "16" smd rect
+		(at 14.5 5)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "17" smd rect
+		(at 14.5 2.46)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "18" smd rect
+		(at 14.5 -2.46)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "19" smd rect
+		(at 14.5 -5)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "20" smd rect
+		(at 14.5 -7.54)
+		(size 3 1.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at -10 -10)
+		(size 2.2 2.2)
+		(drill 2.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at 10 -10)
+		(size 2.2 2.2)
+		(drill 2.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at -10 10)
+		(size 2.2 2.2)
+		(drill 2.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at 10 10)
+		(size 2.2 2.2)
+		(drill 2.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(embedded_fonts no)
+)
